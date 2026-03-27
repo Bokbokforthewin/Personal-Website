@@ -1,0 +1,595 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Ubuntu:wght@400;500;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+}
+html{
+    scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+section{
+    padding: 100px 0;
+}
+.max-width{
+    max-width: 1300px;
+    padding: 0 80px;
+    margin: auto;
+}
+.about, .education, .hobbies, .family, footer{
+    font-family: 'Poppins', sans-serif;
+}
+.about .about-content,
+.education .edu-content,
+.hobbies .hobbies-content,
+.contact .contact-content, .row{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+section .title{
+    position: relative;
+    text-align: center;
+    font-size: 40px;
+    font-weight: 500;
+    margin-bottom: 60px;
+    padding-bottom: 20px;
+    font-family: 'Ubuntu', sans-serif;
+}
+section .title::before{
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    left: 50%;
+    width: 180px;
+    height: 3px;
+    background: #111;
+    transform: translateX(-50%);
+}
+section .title::after{
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    font-size: 20px;
+    color: #ff8a00;
+    padding: 0 5px;
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+.navbar{
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+    padding: 30px 0;
+    font-family: 'Ubuntu', sans-serif;
+    transition: all 0.3s ease;
+}
+.navbar.sticky{
+    padding: 15px 0;
+    background: #fff;
+}
+.navbar .max-width{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar .logo a{
+    color: #ff8a00;
+    font-size: 35px;
+    font-weight: 600;
+}
+.navbar .logo a span{
+    color: #fff;
+    transition: all 0.3s ease;
+}
+.navbar.sticky .logo a span{
+    color: #ff8a00;
+}
+.navbar .menu li{
+    list-style: none;
+    display: inline-block;
+}
+.navbar .menu li a{
+    display: block;
+    color: #ff8a00;
+    font-size: 18px;
+    font-weight: 500;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+}
+.navbar .menu li a:hover{
+    color: #ff8a00;
+}
+.navbar.sticky .menu li a:hover{
+    color: #ff84007f;
+}
+
+.menu-btn{
+    color: #fff;
+    font-size: 50px;
+    cursor: pointer;
+    display: none;
+}
+.scroll-up-btn{
+    position: fixed;
+    height: 45px;
+    width: 42px;
+    background: #ff8a00;
+    right: 30px;
+    bottom: 10px;
+    text-align: center;
+    line-height: 45px;
+    color: #fff;
+    z-index: 9999;
+    font-size: 30px;
+    border-radius: 6px;
+    border-bottom-width: 2px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.scroll-up-btn.show{
+    bottom: 30px;
+    opacity: 1;
+    pointer-events: auto;
+}
+.scroll-up-btn:hover{
+    filter: brightness(90%);
+}
+
+.home{
+    display: flex;
+    background: url("images/home.png") no-repeat center;
+    height: 100vh;
+    color: #fff;
+    min-height: 500px;
+    background-size: cover;
+    background-attachment: fixed;
+    font-family: 'Ubuntu', sans-serif;
+}
+.home .max-width{
+  width: 100%;
+  display: flex;
+}
+.home .max-width .row{
+  margin-right: 0;
+}
+.home .home-content .text-1{
+    font-size: 50px;
+}
+.home .home-content .text-2{
+    font-size: 100px;
+    font-weight: 600;
+    margin-left: -3px;
+}
+.home .home-content .text-3{
+    font-size: 40px;
+    margin: 5px 0;
+}
+.home .home-content .text-3 span{
+    color: #ff8a00;
+    font-weight: 500;
+}
+.home .home-content a{
+    display: inline-block;
+    background: #ff8a00;
+    color: #fff;
+    font-size: 25px;
+    padding: 12px 36px;
+    margin-top: 20px;
+    font-weight: 400;
+    border-radius: 6px;
+    border: 2px solid #ff8a00;
+    transition: all 0.3s ease;
+}
+.home .home-content a:hover{
+    color: #ff8a00;
+    background: none;
+}
+
+.about .title::after{
+    content: "Lowell Rich?";
+}
+.about .about-content .left{
+    width: 45%;
+}
+.about .about-content .left img{
+    height: 550px;
+    width: 500px;
+    object-fit: cover;
+    border-radius: 6px;
+    padding-right: 50px;
+}
+.about .about-content .right{
+    width: 55%;
+}
+.about .about-content .right .text{
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.about .about-content .right .text span{
+    color: #ff8a00;
+}
+.about .about-content .right p{
+    text-align: justify;
+}
+.about .about-content .right a{
+    display: inline-block;
+    background: #ff8a00;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 10px 30px;
+    margin-top: 20px;
+    border-radius: 6px;
+    border: 2px solid #ff8a00;
+    transition: all 0.3s ease;
+}
+.about .about-content .right a:hover{
+    color: #ff8a00;
+    background: none;
+}
+
+.education, .family{
+    color:#fff;
+    background: #111;
+}
+
+.education .title::before,
+.family .title::before{
+    background: #fff;
+}
+
+.education .title::after,
+.family .title::after{
+    background: #111;
+    content: "Loyalty award na dis!";
+}
+.education, .family{ 
+    color:#fff;
+    background: #111;
+}
+.education .title::before,
+.family .title::before{
+    background: #fff;
+}
+.education .title::after, 
+.family .title::after{
+    background: #111;
+    content: "fr fr!";
+}
+.education .edu-content .card{ 
+    width: calc(33% - 20px);
+    background:#ff8a00;
+    text-align: center;
+    border-radius: 6px;
+    padding: 50px 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.education .edu-content .card:hover{ 
+    background: url(/images/education.png);
+    background-attachment: fixed;
+    background-size: cover;
+}
+.education .edu-content .card .box{ 
+    transition: all 0.3s ease;
+}
+.education .edu-content .card:hover .box{ 
+    transform: scale(1.18);
+}
+.education .edu-content .card i{ 
+    font-size: 0px;
+    color: #ff8a00;
+    transition: color 0.3s ease;
+}
+.education .edu-content .card:hover i{ 
+    color: #fff;
+}
+.education .edu-content .card .text{
+    font-size: 25px;
+    font-weight: 500;
+    margin: 10px 0 7px 0;
+}
+
+.hobbies .title::after{
+    content: "What I Love!";
+}
+.hobbies .hobbies-content .column{
+    width: calc(50% - 30px);
+}
+.hobbies .hobbies-content .left .text{
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.hobbies .hobbies-content .left p{
+    text-align: justify;
+}
+.hobbies .hobbies-content .left a{
+    display: inline-block;
+    background: #ff8a00;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 8px 16px;
+    margin-top: 20px;
+    border-radius: 6px;
+    border: 2px solid #ff8a00;
+    transition: all 0.3s ease;
+}
+.hobbies .hobbies-content .left a:hover{
+    color: #ff8a00;
+    background: none;
+}
+.hobbies .hobbies-content .right .bars{
+    margin-bottom: 50px;
+}
+.hobbies .hobbies-content .right .info{
+    display: flex;
+    margin-bottom: 5px;
+    align-items: center;
+    justify-content: space-between;
+}
+.hobbies .hobbies-content .right span{
+    font-weight: 500;
+    font-size: 18px;
+}
+.hobbies .hobbies-content .right .line{
+    height: 15px;
+    width: 100%;
+    background: lightgrey;
+    position: relative;
+    border-radius: 30px;
+}
+.hobbies .hobbies-content .right .line::before{
+    content: "";
+    position: absolute;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background: #ff8a00;
+    border-radius: 30px;
+}
+.hobbies-content .right .html::before{
+    width: 70%;
+}
+.hobbies-content .right .css::before{
+    width: 80%;
+}
+.hobbies-content .right .js::before{
+    width: 25%;
+}
+.hobbies-content .right .php::before{
+    width: 50%;
+}
+.hobbies-content .right .mysql::before{
+    width: 70%;
+}
+
+.family .title::after{
+    content: "Whom I love!";
+}
+.family .carousel .card{
+    background: #222;
+    border-radius: 6px;
+    padding: 25px 35px;
+    text-align: center;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.family .carousel .card:hover{
+    background: #ff8a00;
+}
+.family .carousel .card .box{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+.family .carousel .card:hover .box{
+    transform: scale(1.05);
+}
+.family .carousel .card .text{
+    font-size: 25px;
+    font-weight: 500;
+    margin: 10px 0 7px 0;
+}
+.family .carousel .card img{
+    height: 150px;
+    width: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #ff8a00;
+    transition: all 0.3s ease;
+}
+.family .carousel .card:hover img{
+    border-color: #fff;
+}
+.owl-dots{
+    text-align: center;
+    margin-top: 20px;
+}
+.owl-dot{
+    height: 13px;
+    width: 13px;
+    margin: 0 5px;
+    outline: none!important;
+    border-radius: 50%;
+    border: 2px solid #ff8a00!important;
+    transition: all 0.3s ease;
+}
+.owl-dot.active{
+    width: 35px;
+    border-radius: 14px;
+}
+.owl-dot.active,
+.owl-dot:hover{
+    background: #ff8a00!important;
+}
+
+.row {
+    margin: 15px;
+    justify-content: space-around;
+    padding-bottom: 30px;
+}
+
+footer {
+    background-color: #222; /* Background color of the footer */
+    color: #fff; /* Text color */
+    padding: 20px; /* Padding around the content */
+}
+
+.footer-content {
+    display: flex; /* Use flexbox for layout */
+    align-items: center; /* Align items vertically */
+    justify-content: center; /* Center items horizontally */
+}
+
+.footer-content h1 {
+    margin-right: 20px; /* Add margin between text and icons */
+}
+
+.social-icons a {
+    display: inline-block; /* Display the icons in a row */
+    margin: 0 10px; /* Add margin between icons */
+}
+
+.social-icons img {
+    width: 40px; /* Set the width of the icons */
+    height: auto; /* Maintain aspect ratio */
+}
+
+
+@media (max-width: 1104px) {
+    .about .about-content .left img{
+        height: 350px;
+        width: 350px;
+    }
+}
+
+@media (max-width: 991px) {
+    .max-width{
+        padding: 0 50px;
+    }
+}
+@media (max-width: 947px){
+    .menu-btn{
+        display: block;
+        z-index: 999;
+    }
+    .menu-btn i.active:before{
+        content: "\f00d";
+    }
+    .navbar .menu{
+        position: fixed;
+        height: 100vh;
+        width: 100%;
+        left: -100%;
+        top: 0;
+        background: #111;
+        text-align: center;
+        padding-top: 80px;
+        transition: all 0.3s ease;
+    }
+    .navbar .menu.active{
+        left: 0;
+    }
+    .navbar .menu li{
+        display: block;
+    }
+    .navbar .menu li a{
+        display: inline-block;
+        margin: 20px 0;
+        font-size: 25px;
+    }
+    .home .home-content .text-2{
+        font-size: 70px;
+    }
+    .home .home-content .text-3{
+        font-size: 35px;
+    }
+    .home .home-content a{
+        font-size: 23px;
+        padding: 10px 30px;
+    }
+    .max-width{
+        max-width: 930px;
+    }
+    .about .about-content .column{
+        width: 100%;
+    }
+    .about .about-content .left{
+        display: flex;
+        justify-content: center;
+        margin: 0 auto 60px;
+    }
+    .about .about-content .right{
+        flex: 100%;
+    }
+    .education .edu-content .card{
+        width: calc(50% - 10px);
+        margin-bottom: 20px;
+    }
+
+}
+
+@media (max-width: 690px) {
+    .max-width{
+        padding: 0 23px;
+    }
+    .home .home-content .text-2{
+        font-size: 60px;
+    }
+    .home .home-content .text-3{
+        font-size: 32px;
+    }
+    .home .home-content a{
+        font-size: 20px;
+    }
+    .services .serv-content .card{
+        width: 100%;
+    }
+}
+
+@media (max-width: 500px) {
+    .home .home-content .text-2{
+        font-size: 50px;
+    }
+    .home .home-content .text-3{
+        font-size: 27px;
+    }
+    .about .about-content .right .text,
+    .hobbies .hobbies-content .left .text{
+        font-size: 19px;
+    }
+    .scroll-up-btn{
+        right: 15px;
+        bottom: 15px;
+        height: 38px;
+        width: 35px;
+        font-size: 23px;
+        line-height: 38px;
+    }
+}
